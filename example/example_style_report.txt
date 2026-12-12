@@ -1,0 +1,51 @@
+# Style check: example.png
+
+**Verdict:** Pass with fixes
+**What I reviewed:** One scatter plot, 640 x 480 px, of 100 points (x = 0 to 99, y roughly equal to x with noise). It looks like a simulated demo, so I assumed it is a draft or teaching figure for a screen or slide.
+**Counts:** Critical 0, Major 4, Minor 0, Warnings 5, Not assessable 4
+
+## Fix first
+1. PT-1 (Major): No title. Add a finding title, e.g. "y rises about one-for-one with x, with scatter of about 10 units".
+2. PT-2 (Major): No subtitle. Say what a point is, the sample size and the units.
+3. LB-3 (Major): No axis titles or units. Name both axes (x: observation number; y: simulated value, arbitrary units).
+4. PT-3 (Major): No source line. Add "Source: Simulated data (NumPy random normal noise); authors' analysis."
+5. LB-4 (Warn): Low resolution (640 x 480, small default text). Save at dpi 200 or more with 11 pt or larger tick labels.
+
+## Findings
+| ID | Status | Severity | Evidence | Fix | Guide |
+|---|---|---|---|---|---|
+| PT-1 | FAIL | Major | No title anywhere on the image. | Add a left-aligned, sentence-case title that states the finding. | §6, D14 |
+| PT-2 | FAIL | Major | No subtitle; the reader cannot tell what a point is, how many there are, or the units. | Add a subtitle: measure, n, units. | §6 |
+| PT-3 | FAIL | Major | No source or "authors' analysis" line. | Add a source line. | §6 |
+| LB-3 | FAIL | Major | Both axes show only tick numbers; no axis titles, no units. | Add axis titles with units. | §6, §12 |
+| LB-4 | WARN | Major (lowered) | 640 x 480 px with about 10 pt tick text; fine on a screen, soft if enlarged. No hierarchy because there is only tick text. | dpi 200, tick labels 11 pt, title larger than subtitle larger than notes. | §8, D9 |
+| PT-4 | WARN | Minor | No note on sample size or that the data are simulated. | Add "n = 100" and say the data are simulated. | §6, §16 |
+| AX-4 | WARN | Minor | Full four-sided box and no gridlines. | Remove top and right spines; add a light grey grid. | §5, D8 |
+| CH-9 | WARN | Minor | Solid, opaque markers; points overlap in the dense middle (about x 60 to 90). | Use semi-transparent points with an outline. | §4.5, D17 |
+| LB-6 | WARN | Minor | No annotation of the trend. The title now carries the message, so I left a trend line out. | Optional: add a fitted line only if the message is the slope. | §6 |
+
+## Passed
+CH-1 (a scatter suits a relationship between two continuous variables), CH-3 (no 3-D or ornament), AX-2 (axes are not truncated: y runs below zero, x starts at zero, equal tick steps), AX-3, CL-1 and CL-2 (one colour, used for one series), CL-3 (data colour #2279b5 has 4.7:1 contrast against white), CL-4 and CL-5 (one series, so no colour-only coding), CL-6, LB-1 (no legend needed with one series), LB-2 (horizontal text, no overlaps), PT-6 (one message).
+The script flagged #bdd5e6 (1.52:1) and #a9a9a9 (2.35:1). I treat both as anti-aliasing at the marker and axis edges, not as data colours, so they do not count as failures.
+
+## Not applicable
+Pie, bar, line and area checks (CH-2, CH-4 to CH-8, CH-10 to CH-13), AX-1, AX-5 to AX-7, CL-7 to CL-9 (one series), Maps, Tables, Dashboards and layout, Equity and ethics (no people or groups), Brand.
+
+## Could not assess from an image
+- Alt text, text alternatives, an accompanying data table or CSV: not visible in a PNG.
+- Keyboard access, screen-reader behaviour, tooltips, filters: a static image has none.
+- Accuracy of the data and whether the method is sound: the image cannot show this.
+- Exact text pixel size: the image may have been rescaled, so I judged legibility instead.
+
+## Measurements
+Background #ffffff (96.2% of pixels). Seven significant colours, one chromatic hue (204 degrees, blue #2279b5, contrast 4.7:1) and six neutrals (text and axes, plus anti-aliasing greys). Lowest contrast among data colours: 4.7:1. No pair collapses under deuteranopia, protanopia, tritanopia or greyscale (there is only one data colour). I viewed the deuteranopia simulation; the points stay clearly visible.
+
+## Assumptions and questions
+- Assumed the figure is a simulated demo for a screen or slide; for real data the source line would need a real dataset and date.
+- The updated script adds `np.random.seed(0)` so the figure is reproducible. This changes which points are drawn compared with example.png.
+- Not run: matplotlib and numpy are not installed in either Python on this machine (/usr/bin/python3 and miniconda3), so example_updated.png was not produced and the fixes were not re-checked visually.
+- Question: is this a real dataset or a simulation? If it is real, send the source and I will update the title, subtitle and source line.
+
+## Files produced
+- /Users/fdauphin/Desktop/UChicago/2026-09-autumn/ADSP_31016_ON01/week_3/example_style_report.txt
+- /Users/fdauphin/Desktop/UChicago/2026-09-autumn/ADSP_31016_ON01/week_3/example_updated.py (not run; example_updated.png not created)
