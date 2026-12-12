@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: truncated-dual-axis
+expected_outcome: |
+  The report gives a Needs rework verdict. It flags that the revenue bars start at 50 rather than zero (Critical), that the chart uses dual axes, and that red and green are used together and merge under deuteranopia. It also notes the very small, pale source line.
+context:
+  scaffold_script: place-files.sh

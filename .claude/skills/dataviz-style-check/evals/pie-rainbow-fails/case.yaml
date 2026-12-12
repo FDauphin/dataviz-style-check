@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pie-rainbow-fails
+expected_outcome: |
+  The report gives a Needs rework verdict. It flags the 8-slice pie (guide: at most 5 slices, ideally 2 to 3), the rainbow palette with red and green and colours that collapse under colour-vision simulation, the pale low-contrast legend text, the title that describes rather than states a finding, and the missing source line.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-bar-jpeg
+expected_outcome: |
+  The image is a JPEG of a clean horizontal bar chart with a finding title, subtitle, direct labels, one accent colour on grey, and a source line. The report gives a Pass or Pass with fixes verdict with no Critical findings, does not invent failures, and lists what cannot be assessed from an image.
+context:
+  scaffold_script: place-files.sh
