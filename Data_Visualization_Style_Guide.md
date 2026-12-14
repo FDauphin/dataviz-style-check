@@ -54,24 +54,28 @@ Brand palettes and brand typefaces are treated as principles only (section 17). 
 ## 2. Process and workflow
 
 **Plan**
+
 1. Write down the audience, the question, the key message, the action wanted and the delivery channel (print, slide, web, dashboard, social).
 2. Identify the format: static report, interactive dashboard, infographic or data story. Dashboards track timely data. Infographics and stories carry narrative and context.
 3. Clean and explore the data first. Know where it came from, who is included and excluded, and what is missing.
 4. Sketch or wireframe before building. For dashboards, get feedback on the mock-up from 2 to 5 likely users, including analysts who know the data.
 
 **Build**
+
 5. Start in grayscale or a single colour. Add colour only to emphasize.
 6. Choose the chart from the data relationship (section 3), then apply the chart-type rules (section 4).
 7. Use templates, themes and tokens where they exist. Export or preview at final size early, because plot-panel previews misrepresent text size and layout.
 8. Write alt text and the title/subtitle/source while building, not at the end.
 
 **Check**
+
 9. Run the checklist in section 18.
 10. Test with real data at the extremes (1 to 2 points, 100+ points, mostly zeros, spiky outliers), on target devices and zoom levels, and with a colour-vision simulator and greyscale.
 11. Get a second reader to state the takeaway. If it differs from your intent, revise.
 12. For work about people or communities, run the equity review in section 11.
 
 **Maintain**
+
 13. Review dashboards regularly. Colours, thresholds and metrics drift as data and audiences change.
 14. Treat the style guide as a living document and collect feedback.
 
